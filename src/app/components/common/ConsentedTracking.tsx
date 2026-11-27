@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 
 import * as Sentry from "@sentry/nextjs";
 
+import { isOwnerVisit } from "@/utils/ownerVisit";
+
 import { useConsentStore } from "../../store/useConsentStore";
 
 import GoogleAnalytics from "./GoogleAnalytics";
@@ -37,7 +39,8 @@ export default function ConsentedTracking({ gaId }: { gaId?: string }) {
     client.addIntegration(Sentry.replayIntegration());
   }, [monitoring]);
 
-  if (!hydrated || analytics !== "granted" || !gaId) return null;
+  // The owner's own browser (?notrack=1) never loads GA4.
+  if (!hydrated || analytics !== "granted" || !gaId || isOwnerVisit()) return null;
 
   return <GoogleAnalytics gaId={gaId} />;
 }

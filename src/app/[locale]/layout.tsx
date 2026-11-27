@@ -3,9 +3,6 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-
 import { routing } from "@/i18n/routing";
 import { ogImage, SITE_NAME } from "@/utils/seo";
 import Footer from "@components/footer/Footer";
@@ -20,6 +17,7 @@ import { BusinessSchema, PersonSchema, WebsiteSchema } from "../components/commo
 import ScrollToTop from "../components/common/ScrollToTop";
 import TerminalLoader from "../components/common/TerminalLoader";
 import ThemeProvider from "../components/common/ThemeProvider";
+import VercelTracking from "../components/common/VercelTracking";
 import { ToastProvider } from "../components/toast/ToastProvider";
 
 import "../../styles/globals.scss";
@@ -112,8 +110,7 @@ export default async function LocaleLayout({
         <WebsiteSchema />
         <PersonSchema locale={locale as "es" | "en"} />
         <BusinessSchema locale={locale as "es" | "en"} />
-        <Analytics />
-        <SpeedInsights />
+        <VercelTracking />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ToastProvider>
             <ScrollToTop />
