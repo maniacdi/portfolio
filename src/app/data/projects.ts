@@ -44,6 +44,17 @@ export const FEATURED_PROJECTS: Project[] = [
     launched: false,
   },
   {
+    slug: "labesco",
+    title: "Labescodental",
+    descriptionKey: "labescoDesc",
+    category: "web",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Resend", "Vercel"],
+    status: "production",
+    demo: "https://labesco.es",
+    image: "/images/projects/labesco/cover.webp",
+    fullImage: "/images/projects/labesco/full.webp",
+  },
+  {
     slug: "showcase",
     title: "Showcase",
     descriptionKey: "showcaseDesc",
@@ -110,7 +121,7 @@ export const FEATURED_PROJECTS: Project[] = [
   },
 ];
 
-export const CLIENT_SLUGS = ["umedicinaestetica", "uskinstore"] as const;
+export const CLIENT_SLUGS = ["umedicinaestetica", "uskinstore", "labesco"] as const;
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return FEATURED_PROJECTS.find((p) => p.slug === slug);

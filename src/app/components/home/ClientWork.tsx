@@ -14,6 +14,7 @@ import "./ClientWork.scss";
 const CAPTURE_HEIGHT: Record<string, number> = {
   umedicinaestetica: 5657,
   uskinstore: 5300,
+  labesco: 7719,
 };
 
 function ClientFrame({ project, compact = false }: { project: Project; compact?: boolean }) {

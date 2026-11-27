@@ -9,8 +9,8 @@ import {
 } from "@/app/data/projects";
 
 describe("client projects", () => {
-  it("lists the two client sites with a full-page capture", () => {
-    expect(CLIENT_PROJECTS.map((p) => p.slug)).toEqual(["umedicinaestetica", "uskinstore"]);
+  it("lists the client sites with a full-page capture", () => {
+    expect(CLIENT_PROJECTS.map((p) => p.slug)).toEqual(["umedicinaestetica", "uskinstore", "labesco"]);
     for (const p of CLIENT_PROJECTS) {
       expect(p.fullImage).toMatch(/^\/images\/projects\/.+\/full\.webp$/);
     }

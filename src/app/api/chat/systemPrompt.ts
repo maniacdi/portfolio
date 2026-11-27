@@ -19,8 +19,8 @@ const STATUS_LABEL = {
   daily: "en uso diario",
 } as const;
 
-// Los dos proyectos de la clínica son de cliente; el resto, propios.
-const CLIENT_PROJECTS = new Set(["umedicinaestetica", "uskinstore"]);
+// Proyectos de cliente (la clínica y el laboratorio dental); el resto, propios.
+const CLIENT_PROJECTS = new Set(["umedicinaestetica", "uskinstore", "labesco"]);
 
 function skillList(): string {
   const { frontend, backend, tools, languages } = profileData.skills;
