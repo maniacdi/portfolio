@@ -68,3 +68,12 @@ export function useSignatureUnlocked() {
     () => false
   );
 }
+
+/** True once the given egg has been found in this browser; live on unlock. */
+export function useEggFound(id: string) {
+  return useSyncExternalStore(
+    subscribe,
+    () => readFoundEggs().includes(id),
+    () => false
+  );
+}

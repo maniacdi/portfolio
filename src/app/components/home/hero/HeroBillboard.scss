@@ -32,7 +32,9 @@
   position: absolute;
   left: 50%;
   top: 42%;
-  width: min(118vw, 1500px);
+  /* the canvas is cropped to the drawn tag (see HeroBillboard.tsx), so this
+     runs it edge to edge with the page padding on both sides */
+  width: calc(100% - 2 * var(--content-pad));
   transform: translate(-50%, -50%);
   fill: none;
   stroke: var(--neon-mid);
@@ -44,7 +46,6 @@
   /* stacked layout: keep it behind the headline, clear of the buttons */
   @media (max-width: 900px) {
     top: 16%;
-    width: 150vw;
   }
   pointer-events: none;
 }
@@ -55,11 +56,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  gap: clamp(1.5rem, 5vw, 6rem);
   width: 100%;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: clamp(1.25rem, 4vh, 2.5rem) var(--content-pad);
+  /* full bleed: the avatar side runs to the screen edge, while the text keeps
+     the header logo's left edge. % (not vw) so the scrollbar never shifts it */
+  padding: clamp(1.25rem, 4vh, 2.5rem) clamp(1rem, 4vw, 4rem) clamp(1.25rem, 4vh, 2.5rem)
+    max(var(--content-pad), calc((100% - var(--content-max)) / 2 + var(--content-pad)));
 
   @media (max-width: 900px) {
     grid-template-columns: minmax(0, 1fr);
@@ -77,12 +79,15 @@
   font-family: var(--font-space-grotesk), sans-serif;
   /* capped by height too, so on laptops the facts band stays in the first screen;
      13.5cqi keeps the longest line ("Yo me encargo", ~7.2em) inside its column */
-  font-size: clamp(2.6rem, min(8.4vw, 12vh, 13.5cqi), 7rem);
+  font-size: clamp(2.6rem, min(8.4vw, 13vh, 13.5cqi), 10rem);
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.035em;
   text-transform: uppercase;
   color: var(--text);
+  /* optical alignment: the P's side bearing (~0.05em at this size) pushed
+     the ink right of the logo and the section headings */
+  margin-left: -0.05em;
 }
 
 .hb-line {
@@ -127,12 +132,12 @@
 }
 
 .bb-lede {
-  max-width: 46ch;
+  max-width: 56ch;
   margin-top: 1.75rem;
   color: var(--text-secondary);
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   line-height: 1.55;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .bb-actions {
@@ -145,76 +150,12 @@
   flex-direction: column;
   align-items: stretch;
   gap: 1.5rem;
-  width: clamp(240px, 24vw, 300px);
+  width: clamp(240px, 30vw, 460px);
 
   @media (max-width: 900px) {
     width: 100%;
     flex-direction: column-reverse;
   }
-}
-
-.hb-info {
-  margin: 0;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.8rem;
-
-  > div {
-    padding: 0.6rem 0.9rem;
-    border-bottom: 1px solid var(--border);
-
-    &:last-child {
-      border-bottom: 0;
-    }
-  }
-
-  dt {
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  dd {
-    margin: 0.15rem 0 0;
-    color: var(--text);
-  }
-
-  @media (max-width: 900px) {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    > div {
-      border-bottom: 0;
-      border-right: 1px solid var(--border);
-
-      &:last-child {
-        border-right: 0;
-      }
-    }
-  }
-
-  @media (max-width: 520px) {
-    grid-template-columns: minmax(0, 1fr);
-
-    > div {
-      border-right: 0;
-      border-bottom: 1px solid var(--border);
-    }
-  }
-}
-
-.hb-info-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.bb-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--success, #22c55e);
 }
 
 /* ---- facts band ----
@@ -309,31 +250,6 @@
     animation: hb-fade-up 0.6s ease-out 0.72s both;
   }
 
-  .hb-info {
-    animation: hb-fade-up 0.4s ease-out 0.55s both;
-
-    /* each value types in like a terminal line */
-    dd {
-      animation: hb-type 0.45s steps(16) both;
-    }
-
-    > div:nth-child(1) dd {
-      animation-delay: 0.65s;
-    }
-
-    > div:nth-child(2) dd {
-      animation-delay: 0.85s;
-    }
-
-    > div:nth-child(3) dd {
-      animation-delay: 1.05s;
-    }
-  }
-
-  .bb-dot {
-    animation: hb-blink 0.18s steps(1) 1.5s 3 both;
-  }
-
   .bb-ticker {
     animation: hb-ticker-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 1.5s both;
   }
@@ -408,23 +324,18 @@
   }
 }
 
-@keyframes hb-type {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 -1em 0 0);
-  }
-}
-
-@keyframes hb-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
 @keyframes hb-ticker-in {
   from {
     transform: translateY(100%);
   }
+}
+
+/* the avatar alone, large; it gives up some height when the character
+   card (the "Exterminator" egg) sits over it */
+.hero-billboard .hero-avatar-stage {
+  height: clamp(240px, 60vh, 600px);
+}
+
+.hero-billboard .hi-rpg + .hero-avatar .hero-avatar-stage {
+  height: clamp(220px, 50vh, 520px);
 }

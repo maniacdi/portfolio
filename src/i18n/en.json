@@ -499,15 +499,9 @@
   },
   "heroNext": {
     "role": "Full-stack web developer",
-    "roleShort": "Web developer",
-    "roleLabel": "Role",
-    "location": "Santander, Spain",
-    "locationLabel": "Based in",
-    "available": "Available for projects",
-    "statusLabel": "Status",
     "startLabel": "Press start: opens the contact form",
     "headline": ["Press <out>start</out>.", "I'll handle", "the rest."],
-    "lede": "Websites, online stores and apps for your business. Tell me what you need and I deliver it working, and you always talk to the person who builds it.",
+    "tagline": "Websites, online shops and apps for your business, start to finish.",
     "factsLabel": "Facts from my work",
     "facts": [
       "6 years building software people use every day",
@@ -523,6 +517,18 @@
       "counter": "bugs squashed: {count}",
       "counterGoal": "bugs squashed: {count}/{goal}",
       "unlocked": "UNLOCKED!"
+    },
+    "info": {
+      "rpg": {
+        "class": "Class",
+        "classValue": "Web developer",
+        "level": "Level",
+        "levelValue": "6 years in the trade",
+        "base": "Base",
+        "baseValue": "Santander",
+        "quest": "Quest",
+        "questValue": "Your project"
+      }
     }
   },
   "servicePages": {

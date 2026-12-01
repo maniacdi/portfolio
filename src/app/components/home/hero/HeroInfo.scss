@@ -1,0 +1,50 @@
+/* Character card over the avatar (unlocked by the "Exterminator" egg) */
+
+.hi-rpg {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--border2);
+  background: var(--bg4);
+  font-family: var(--font-pixel), monospace;
+  font-size: 0.62rem;
+  line-height: 1.6;
+
+  > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.35rem 0;
+  }
+
+  dt {
+    color: var(--text-muted);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--text);
+  }
+
+  /* level in gold, the quest in neon */
+  > div:nth-child(2) dd {
+    color: #ffd23f;
+  }
+
+  > div:last-child dd {
+    color: var(--neon-mid);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hi-rpg {
+    animation: hi-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    transform-origin: 50% 100%;
+  }
+}
+
+@keyframes hi-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}

@@ -34,9 +34,12 @@
   /* Scrolled → contracts into a floating glass pill.
      Gap created with translateY (animatable) instead of `top`, which a stuck
      sticky element ignores / can't tween. */
+  /* the pill is the content width plus its own 1.5rem padding, so the logo
+     and the links stay on the same edge as the page text when it contracts */
   &.scrolled {
-    width: calc(100% - 2 * var(--content-pad));
-    max-width: var(--content-max);
+    width: calc(
+      min(100% - 2 * var(--content-pad), var(--content-max) - 2 * var(--content-pad)) + 3rem
+    );
     transform: translateY(0.85rem);
     padding: 0.6rem 1.5rem;
     border-width: 1px;
@@ -72,7 +75,9 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: var(--content-max);
+  /* same text edge as the page sections (content-max minus their padding),
+     so the logo lines up with every heading below */
+  max-width: calc(var(--content-max) - 2 * var(--content-pad));
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr auto 1fr;

@@ -26,7 +26,7 @@ type BugPhase = "crawl" | "fly" | "respawn";
  * Voxel me on the WASD keys. Hover (or tap / Enter) swaps to the kick pose,
  * the bug flies off and an RPG-style "-1 BUG" pops up.
  */
-export default function HeroAvatar() {
+export default function HeroAvatar({ sizes = "320px" }: { sizes?: string } = {}) {
   const t = useTranslations("heroNext.avatar");
   const [kicking, setKicking] = useState(false);
   const [bug, setBug] = useState<BugPhase>("crawl");
@@ -87,7 +87,7 @@ export default function HeroAvatar() {
           width={577}
           height={760}
           priority
-          sizes="320px"
+          sizes={sizes}
         />
         <Image
           className="hero-avatar-img hero-avatar-img--kick"
@@ -95,7 +95,7 @@ export default function HeroAvatar() {
           alt=""
           width={577}
           height={760}
-          sizes="320px"
+          sizes={sizes}
           loading="eager"
         />
         <svg

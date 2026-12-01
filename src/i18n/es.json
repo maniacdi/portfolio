@@ -499,15 +499,9 @@
   },
   "heroNext": {
     "role": "Desarrollador web full-stack",
-    "roleShort": "Desarrollador web",
-    "roleLabel": "Rol",
-    "location": "Santander, España",
-    "locationLabel": "Base",
-    "available": "Disponible para proyectos",
-    "statusLabel": "Estado",
     "startLabel": "Pulsa start: abre el formulario de contacto",
     "headline": ["Pulsa <out>start</out>.", "Yo me encargo", "del resto."],
-    "lede": "Webs, tiendas online y apps para tu negocio. Me cuentas qué necesitas y te lo entrego funcionando, hablando siempre con quien lo programa.",
+    "tagline": "Webs, tiendas online y apps para tu negocio, de principio a fin.",
     "factsLabel": "Datos de mi trabajo",
     "facts": [
       "6 años creando software que se usa cada día",
@@ -523,6 +517,18 @@
       "counter": "bugs aplastados: {count}",
       "counterGoal": "bugs aplastados: {count}/{goal}",
       "unlocked": "¡LOGRO!"
+    },
+    "info": {
+      "rpg": {
+        "class": "Clase",
+        "classValue": "Desarrollador web",
+        "level": "Nivel",
+        "levelValue": "6 años de oficio",
+        "base": "Base",
+        "baseValue": "Santander",
+        "quest": "Misión",
+        "questValue": "Tu proyecto"
+      }
     }
   },
   "servicePages": {

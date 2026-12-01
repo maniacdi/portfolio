@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { useContactModalStore } from "@/app/store/useContactModalStore";
@@ -8,6 +8,7 @@ import { LOGO_PATHS } from "@components/common/logoPaths";
 
 import HeroActions from "./HeroActions";
 import HeroAvatar from "./HeroAvatar";
+import HeroInfo from "./HeroInfo";
 
 import "./hero.scss";
 import "./HeroBillboard.scss";
@@ -50,12 +51,20 @@ export default function HeroBillboard() {
   const facts = t.raw("facts") as string[];
   const headline = t.raw("headline") as string[];
   const { viewBox, text } = LOGO_PATHS.tag;
+  // crop the canvas to the drawn tag, so it sits edge to edge and centred
+  const tagRef = useRef<SVGPathElement>(null);
+  const [tightBox, setTightBox] = useState<string | null>(null);
+  useEffect(() => {
+    if (!tagRef.current) return;
+    const b = tagRef.current.getBBox();
+    setTightBox(`${b.x} ${b.y} ${b.width} ${b.height}`);
+  }, []);
 
   return (
     <section className="hero-billboard" aria-labelledby="hero-name">
       <div className="hb-grid" aria-hidden="true" />
-      <svg className="hb-tag" viewBox={viewBox} aria-hidden="true" focusable="false">
-        <path d={text} pathLength={1} />
+      <svg className="hb-tag" viewBox={tightBox ?? viewBox} aria-hidden="true" focusable="false">
+        <path ref={tagRef} d={text} pathLength={1} />
       </svg>
 
       <div className="bb-inner">
@@ -68,29 +77,13 @@ export default function HeroBillboard() {
               <HeadlineLine key={line} line={line} index={i} />
             ))}
           </h1>
-          <p className="bb-lede">{t("lede")}</p>
+          <p className="bb-lede">{t("tagline")}</p>
           <HeroActions className="bb-actions" />
         </div>
 
         <div className="hb-side">
-          <dl className="hb-info">
-            <div>
-              <dt>{t("roleLabel")}</dt>
-              <dd>{t("roleShort")}</dd>
-            </div>
-            <div>
-              <dt>{t("locationLabel")}</dt>
-              <dd>{t("location")}</dd>
-            </div>
-            <div>
-              <dt>{t("statusLabel")}</dt>
-              <dd className="hb-info-status">
-                <span className="bb-dot" aria-hidden="true" />
-                {t("available")}
-              </dd>
-            </div>
-          </dl>
-          <HeroAvatar />
+          <HeroInfo />
+          <HeroAvatar sizes="(max-width: 900px) 70vw, 420px" />
         </div>
       </div>
 
